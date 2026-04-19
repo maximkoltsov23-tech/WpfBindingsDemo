@@ -1,41 +1,25 @@
-﻿using System.ComponentModel;
-using System.Runtime.CompilerServices;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace WpfBindingsDemo.ViewModels
 {
-    public class OneWayBindingViewModel : INotifyPropertyChanged
+    public partial class OneWayBindingViewModel : ObservableObject
     {
+        [ObservableProperty]
         private double _usdRate = 96.5;
+
+        [ObservableProperty]
         private double _rateMultiplier = 1.0;
-
-        public double UsdRate
-        {
-            get => _usdRate;
-            set
-            {
-                _usdRate = value;
-                OnPropertyChanged();
-                OnPropertyChanged(nameof(ModifiedRate));
-            }
-        }
-
-        public double RateMultiplier
-        {
-            get => _rateMultiplier;
-            set
-            {
-                _rateMultiplier = value;
-                OnPropertyChanged();
-                OnPropertyChanged(nameof(ModifiedRate));
-            }
-        }
 
         public double ModifiedRate => UsdRate * RateMultiplier;
 
-        public event PropertyChangedEventHandler PropertyChanged;
-        protected void OnPropertyChanged([CallerMemberName] string name = null)
+        partial void OnRateMultiplierChanged(double value)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+            OnPropertyChanged(nameof(ModifiedRate));
+        }
+
+        partial void OnUsdRateChanged(double value)
+        {
+            OnPropertyChanged(nameof(ModifiedRate));
         }
     }
 }

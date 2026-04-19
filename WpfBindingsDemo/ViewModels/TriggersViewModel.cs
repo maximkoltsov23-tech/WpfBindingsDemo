@@ -1,27 +1,14 @@
-﻿using System.ComponentModel;
-using System.Runtime.CompilerServices;
-using System.Windows.Input;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace WpfBindingsDemo.ViewModels
 {
-    public class TriggersViewModel : INotifyPropertyChanged
+    public partial class TriggersViewModel : ObservableObject
     {
-        public ICommand ResetTriggersCommand { get; }
-
-        public TriggersViewModel()
-        {
-            ResetTriggersCommand = new RelayCommand(ResetTriggers);
-        }
-
+        [RelayCommand]
         private void ResetTriggers()
         {
             System.Diagnostics.Debug.WriteLine("Триггеры сброшены");
-        }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-        protected void OnPropertyChanged([CallerMemberName] string name = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         }
     }
 }

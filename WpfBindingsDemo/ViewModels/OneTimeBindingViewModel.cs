@@ -1,41 +1,17 @@
 ﻿using System;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
-using System.Windows.Input;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace WpfBindingsDemo.ViewModels
 {
-    public class OneTimeBindingViewModel : INotifyPropertyChanged
+    public partial class OneTimeBindingViewModel : ObservableObject
     {
-        private string _loadTime;
+        public string LoadTime => DateTime.Now.ToString("HH:mm:ss.fff");
 
-        public string LoadTime
+        [RelayCommand]
+        private void Refresh()
         {
-            get => _loadTime;
-            set
-            {
-                _loadTime = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public ICommand RefreshCommand { get; }
-
-        public OneTimeBindingViewModel()
-        {
-            _loadTime = DateTime.Now.ToString("HH:mm:ss.fff");
-            RefreshCommand = new RelayCommand(RefreshTime);
-        }
-
-        private void RefreshTime()
-        {
-            LoadTime = DateTime.Now.ToString("HH:mm:ss.fff");
-        }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-        protected void OnPropertyChanged([CallerMemberName] string name = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+            OnPropertyChanged(nameof(LoadTime));
         }
     }
 }

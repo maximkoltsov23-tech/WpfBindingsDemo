@@ -1,39 +1,17 @@
-﻿using System.ComponentModel;
-using System.Runtime.CompilerServices;
-using System.Windows.Input;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace WpfBindingsDemo.ViewModels
 {
-    public class DefaultBindingViewModel : INotifyPropertyChanged
+    public partial class DefaultBindingViewModel : ObservableObject
     {
+        [ObservableProperty]
         private string _userText = "";
 
-        public string UserText
-        {
-            get => _userText;
-            set
-            {
-                _userText = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public ICommand ClearCommand { get; }
-
-        public DefaultBindingViewModel()
-        {
-            ClearCommand = new RelayCommand(ClearText);
-        }
-
-        private void ClearText()
+        [RelayCommand]
+        private void Clear()
         {
             UserText = "";
-        }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-        protected void OnPropertyChanged([CallerMemberName] string name = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         }
     }
 }
